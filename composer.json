@@ -1,0 +1,29 @@
+{
+    "name": "eduardo-doces/sistema-gestao",
+    "description": "Sistema de gerenciamento de produtos para Eduardo Doces - Doces artesanais tradicionais brasileiros",
+    "type": "project",
+    "keywords": ["php", "mysql", "doces", "gestao", "crud"],
+    "authors": [
+        {
+            "name": "Eduardo Doces",
+            "email": "contato@eduardodoces.com.br"
+        }
+    ],
+    "require": {
+        "php": ">=7.4",
+        "respect/validation": "^2.0",
+        "monolog/monolog": "^3.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "EduardoDoces\\": "src/",
+            "EduardoDoces\\Classes\\": "classes/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

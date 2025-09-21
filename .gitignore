@@ -1,0 +1,40 @@
+# Logs
+logs/*.log
+*.log
+
+# Dependências do Composer (podem ser regeneradas)
+# vendor/
+
+# Arquivos de configuração local
+config/database_local.php
+
+# Arquivos temporários
+*.tmp
+*.temp
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
+
+# Arquivos de backup
+backup_*/
+
+# Arquivos de IDE
+.vscode/
+.idea/
+
+# Arquivos de upload de teste (manter a pasta, mas não as imagens de teste)
+# imagens_produtos/*.jpg
+# imagens_produtos/*.png
+# imagens_produtos/*.webp
+
+# Arquivos de cache
+cache/
+tmp/
+
+# Arquivos de sessão PHP
+sessions/
+
+# Variáveis de ambiente (se houver)
+.env
+.env.local
