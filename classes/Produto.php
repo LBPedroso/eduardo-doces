@@ -40,11 +40,28 @@ class Produto {
      * @return array
      */
     public function buscarTodos($limite = null, $offset = 0) {
-        $sql = "SELECT * FROM vw_produtos_completo ORDER BY destaque DESC, nome ASC";
+        $sql = "SELECT
+                    p.id,
+                    p.nome,
+                    p.descricao,
+                    p.descricao_completa,
+                    p.preco,
+                    p.imagem,
+                    p.estoque,
+                    p.destaque,
+                    p.ativo,
+                    c.nome AS categoria_nome,
+                    c.id AS categoria_id,
+                    p.data_criacao,
+                    p.data_atualizacao
+                FROM produtos p
+                LEFT JOIN categorias c ON p.categoria_id = c.id
+                WHERE p.ativo = TRUE AND c.ativo = TRUE
+                ORDER BY p.destaque DESC, p.nome ASC";
         
         if ($limite !== null) {
-            $sql .= " LIMIT :limite OFFSET :offset";
-            $params = [':limite' => $limite, ':offset' => $offset];
+            $sql .= " LIMIT " . (int)$limite . " OFFSET " . (int)$offset;
+            $params = [];
         } else {
             $params = [];
         }
@@ -60,15 +77,29 @@ class Produto {
      * @return array
      */
     public function buscarPorCategoria($categoria_id, $limite = null, $offset = 0) {
-        $sql = "SELECT * FROM vw_produtos_completo WHERE categoria_id = :categoria_id 
-                ORDER BY destaque DESC, nome ASC";
+        $sql = "SELECT
+                    p.id,
+                    p.nome,
+                    p.descricao,
+                    p.descricao_completa,
+                    p.preco,
+                    p.imagem,
+                    p.estoque,
+                    p.destaque,
+                    p.ativo,
+                    c.nome AS categoria_nome,
+                    c.id AS categoria_id,
+                    p.data_criacao,
+                    p.data_atualizacao
+                FROM produtos p
+                LEFT JOIN categorias c ON p.categoria_id = c.id
+                WHERE p.ativo = TRUE AND c.ativo = TRUE AND c.id = :categoria_id
+                ORDER BY p.destaque DESC, p.nome ASC";
         
         if ($limite !== null) {
-            $sql .= " LIMIT :limite OFFSET :offset";
+            $sql .= " LIMIT " . (int)$limite . " OFFSET " . (int)$offset;
             $params = [
-                ':categoria_id' => $categoria_id,
-                ':limite' => $limite,
-                ':offset' => $offset
+                ':categoria_id' => $categoria_id
             ];
         } else {
             $params = [':categoria_id' => $categoria_id];
@@ -86,22 +117,36 @@ class Produto {
      * @return array
      */
     public function buscarPorTermo($termo, $categoria_id = null, $limite = null, $offset = 0) {
-        $sql = "SELECT * FROM vw_produtos_completo 
-                WHERE (nome LIKE :termo OR descricao LIKE :termo)";
+        $sql = "SELECT
+                    p.id,
+                    p.nome,
+                    p.descricao,
+                    p.descricao_completa,
+                    p.preco,
+                    p.imagem,
+                    p.estoque,
+                    p.destaque,
+                    p.ativo,
+                    c.nome AS categoria_nome,
+                    c.id AS categoria_id,
+                    p.data_criacao,
+                    p.data_atualizacao
+                FROM produtos p
+                LEFT JOIN categorias c ON p.categoria_id = c.id
+                WHERE p.ativo = TRUE AND c.ativo = TRUE
+                AND (p.nome LIKE :termo OR p.descricao LIKE :termo)";
         
         $params = [':termo' => "%{$termo}%"];
         
         if ($categoria_id !== null && $categoria_id > 0) {
-            $sql .= " AND categoria_id = :categoria_id";
+            $sql .= " AND c.id = :categoria_id";
             $params[':categoria_id'] = $categoria_id;
         }
         
-        $sql .= " ORDER BY destaque DESC, nome ASC";
+        $sql .= " ORDER BY p.destaque DESC, p.nome ASC";
         
         if ($limite !== null) {
-            $sql .= " LIMIT :limite OFFSET :offset";
-            $params[':limite'] = $limite;
-            $params[':offset'] = $offset;
+            $sql .= " LIMIT " . (int)$limite . " OFFSET " . (int)$offset;
         }
         
         return $this->db->select($sql, $params);
@@ -113,7 +158,23 @@ class Produto {
      * @return array|null
      */
     public function buscarPorId($id) {
-        $sql = "SELECT * FROM vw_produtos_completo WHERE id = :id";
+        $sql = "SELECT
+                    p.id,
+                    p.nome,
+                    p.descricao,
+                    p.descricao_completa,
+                    p.preco,
+                    p.imagem,
+                    p.estoque,
+                    p.destaque,
+                    p.ativo,
+                    c.nome AS categoria_nome,
+                    c.id AS categoria_id,
+                    p.data_criacao,
+                    p.data_atualizacao
+                FROM produtos p
+                LEFT JOIN categorias c ON p.categoria_id = c.id
+                WHERE p.ativo = TRUE AND c.ativo = TRUE AND p.id = :id";
         $resultado = $this->db->select($sql, [':id' => $id]);
         
         return !empty($resultado) ? $resultado[0] : null;
@@ -125,12 +186,27 @@ class Produto {
      * @return array
      */
     public function buscarDestaques($limite = 6) {
-        $sql = "SELECT * FROM vw_produtos_completo 
-                WHERE destaque = TRUE 
-                ORDER BY data_criacao DESC 
-                LIMIT :limite";
+        $sql = "SELECT
+                    p.id,
+                    p.nome,
+                    p.descricao,
+                    p.descricao_completa,
+                    p.preco,
+                    p.imagem,
+                    p.estoque,
+                    p.destaque,
+                    p.ativo,
+                    c.nome AS categoria_nome,
+                    c.id AS categoria_id,
+                    p.data_criacao,
+                    p.data_atualizacao
+                FROM produtos p
+                LEFT JOIN categorias c ON p.categoria_id = c.id
+                WHERE p.ativo = TRUE AND c.ativo = TRUE AND p.destaque = TRUE
+                ORDER BY p.data_criacao DESC
+                LIMIT " . (int)$limite;
         
-        return $this->db->select($sql, [':limite' => $limite]);
+        return $this->db->select($sql);
     }
 
     /**

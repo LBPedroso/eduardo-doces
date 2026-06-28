@@ -59,6 +59,23 @@ class Categoria {
     }
 
     /**
+     * Busca categorias principais (limitadas por quantidade)
+     * @param int $limite Número máximo de categorias a retornar
+     * @return array
+     */
+    public function buscarPrincipais($limite = 4) {
+        $sql = "SELECT c.*, COUNT(p.id) as total_produtos 
+                FROM categorias c 
+                LEFT JOIN produtos p ON c.id = p.categoria_id AND p.ativo = TRUE
+                WHERE c.ativo = TRUE 
+                GROUP BY c.id 
+                ORDER BY total_produtos DESC, c.nome ASC 
+                LIMIT :limite";
+        
+        return $this->db->select($sql, [':limite' => $limite]);
+    }
+
+    /**
      * Cria uma nova categoria
      * @return int ID da categoria criada
      */

@@ -3,11 +3,7 @@
 -- Projeto Acadêmico - PHP OO + MySQL
 -- ==========================================
 
-CREATE DATABASE IF NOT EXISTS eduardo_doces 
-CHARACTER SET utf8mb4 
-COLLATE utf8mb4_unicode_ci;
-
-USE eduardo_doces;
+-- InfinityFree: selecione o banco if0_42289067_eduardo_doces no phpMyAdmin antes de importar.
 
 -- ==========================================
 -- TABELA: categorias

@@ -10,10 +10,10 @@ class Database {
     private $connection;
     
     // Configurações do banco de dados
-    private $host = 'localhost';
-    private $database = 'eduardo_doces';
-    private $username = 'root';
-    private $password = '';
+    private $host = 'sql310.infinityfree.com';
+    private $database = 'if0_42289067_eduardo_doces';
+    private $username = 'if0_42289067';
+    private $password = '6mN9xTaa4mYNaZ';
     private $charset = 'utf8mb4';
 
     /**
